@@ -1,0 +1,20 @@
+{
+  "name": "courtqueue-web",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "tsc --noEmit --strict --jsx react-jsx --target es2022 --module esnext --moduleResolution bundler app.tsx && esbuild app.tsx --jsx=automatic --bundle --minify --outfile=dist/app.js && node -e \"for (const f of ['index.html','styles.css']) require('node:fs').copyFileSync(f, 'dist/'+f)\"",
+    "test": "playwright test booking.spec.ts --workers=1"
+  },
+  "dependencies": {
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.58.2",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "esbuild": "0.27.3",
+    "typescript": "5.9.3"
+  }
+}
