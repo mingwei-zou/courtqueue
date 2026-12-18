@@ -1,0 +1,119 @@
+:root {
+  --ink:#17342e; --muted:#60746f; --green:#115846; --border:#dce5df; --lime:#ddfb78;
+  background:#f4f7f3; color:var(--ink);
+  font:15px/1.48 Inter,"Segoe UI",Arial,sans-serif;
+}
+* {box-sizing:border-box}
+body,h1,h2,p {margin:0}
+button,select {font:inherit; color:inherit; cursor:pointer; border:0; padding:0; background:none}
+button {font-weight:600; transition:background .15s,color .15s}
+button:disabled,select:disabled {opacity:.54; cursor:default}
+button:focus-visible,select:focus-visible,.entry button:focus {outline:3px solid #1165bb; outline-offset:2px}
+.wrap {width:min(1110px,92%); margin:auto}
+header {background:#fff; border-bottom:1px solid var(--border)}
+.bar,.brand,.row,.spread,.entry,.person,.primary,.user {display:flex; align-items:center}
+.bar,.spread,.entry,.person,.primary {justify-content:space-between}
+.bar {height:72px}
+.brand {gap:10px; font-size:23px; font-weight:750; letter-spacing:-1.1px}
+.row {gap:24px}
+.status {color:var(--muted); font-size:13px}
+.status:before {display:inline-block; content:""; width:7px; height:7px; margin:0 8px 1px 0; border-radius:50%; background:#29956a}
+.offline:before {background:#b45309}
+.user {position:relative; border:1px solid var(--border); border-radius:22px}
+.user span,.total {display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:#e0f0e9; color:var(--green); font:bold 13px Arial}
+.user span {position:absolute; left:5px; pointer-events:none}
+.user select {height:38px; padding:0 9px 0 42px; margin-right:10px; font-size:14px; font-weight:600}
+.hero {
+  margin:26px 0 22px; padding:29px 36px; border-radius:20px; background:#113f34; color:white;
+  position:relative; overflow:hidden; isolation:isolate;
+}
+.art {position:absolute; height:100%; right:0; top:0; z-index:-1}
+.hero small {color:var(--lime)}
+small {font-size:11px; letter-spacing:1.65px; font-weight:700; text-transform:uppercase}
+h1 {font-size:46px; margin:4px 0 9px; line-height:1.05; letter-spacing:-1.9px}
+.hero p {color:#d5e7dd; font-size:14px}
+i {display:inline-block; width:3px; height:3px; background:#c3e1d1; margin:0 8px 3px; border-radius:50%}
+.layout {display:grid; grid-template-columns:minmax(0,2.2fr) minmax(285px,1fr); gap:22px; align-items:start; margin-bottom:40px}
+.panel {padding:24px; border:1px solid var(--border); border-radius:18px; background:#fff}
+h2 {font-size:21px; letter-spacing:-.65px; line-height:1.24}
+.controls {gap:7px}
+.controls button {border:1px solid var(--border); height:32px; border-radius:9px; font-size:22px; min-width:32px; line-height:1; padding-bottom:3px}
+.controls button:first-child {font-size:13px; padding:0 12px}
+.dates {display:grid; grid-template-columns:repeat(7,1fr); gap:7px; margin:18px 0 16px}
+.dates button {display:grid; gap:2px; place-items:center; padding:8px; color:var(--muted); font-size:12px; border-radius:11px}
+.dates b {font-size:20px; color:var(--ink); line-height:1.22}
+.dates [aria-pressed=true] {background:var(--green); color:#c1e5db}
+.dates [aria-pressed=true] b {color:white}
+.controls button:enabled:hover,.dates [aria-pressed=false]:enabled:hover {background:#edf4ee}
+table {width:100%; table-layout:fixed; border-collapse:collapse; border-top:1px solid var(--border)}
+th,td {padding:4px}
+th {font-size:13px; font-weight:600; white-space:nowrap}
+th:first-child {width:17%; padding-left:0; text-align:left}
+th:last-child,td:last-child {padding-right:0}
+thead th {padding:16px 0 10px; color:var(--muted); font-size:12px}
+td button {display:block; width:100%; padding:10px 0; border:1px solid transparent; border-radius:9px; font-size:13px}
+.free {background:#f0f7f2; color:var(--green); border-color:#d6e8dc}
+.free:enabled:hover,.booked {background:var(--green); color:white}
+.full {background:#fff8eb; color:#885018; border-color:#f9d89e}
+.full:enabled:hover,.queued {background:#ffe7ba; color:#774116}
+.meta,.hint,.subtitle {color:var(--muted)}
+.meta,.hint {font-size:12px; margin-top:16px}
+.hint {padding:0 6px}
+.subtitle {font-size:14px; margin-top:5px}
+.empty,.entry {margin-top:17px; padding-top:17px; border-top:1px solid var(--border)}
+.empty,.entry p {color:var(--muted); font-size:14px}
+.entry b,.link {font-size:14px}
+.link,.dismiss {text-decoration:underline; text-underline-offset:3px}
+.link {color:#984034}
+.demo {margin-top:18px; background:#edfacf; border-color:#d9ebaf}
+.demo small {color:#536728}
+.demo h2 {margin:8px 0}
+.demo p {font-size:14px; color:#384e3c; margin-bottom:17px}
+.person {font-size:14px; padding:8px 0; border-top:1px solid #d4e6b2}
+.person span {font-size:13px; color:#365b3e}
+.primary {margin-top:13px; color:white; background:var(--ink); border-radius:10px; font-size:14px; padding:12px 16px; width:100%}
+.primary span {color:var(--lime); line-height:1; font-size:21px}
+.primary:enabled:hover {background:#12624c}
+.dismiss {margin-top:13px; color:#415943; font-size:12px; font-weight:500}
+.toast {position:fixed; bottom:20px; left:50%; transform:translateX(-50%); color:white; padding:13px 20px; width:max-content; max-width:92%; border-radius:13px; background:#143b33; box-shadow:0 6px 32px #102d2833}
+@media(max-width:940px) {
+  .panel {padding:18px}
+  .art {right:-100px}
+  .layout {gap:16px}
+  th:first-child {width:19%}
+}
+@media(max-width:790px) {
+  .art {right:-180px}
+  .layout {grid-template-columns:1fr}
+  .brand {font-size:20px}
+  .bar {height:62px}
+  .hero {padding:23px; margin:16px 0}
+  h1 {font-size:36px}
+  aside {display:flex; flex-direction:column}
+  .personal {order:1; margin-top:14px}
+  .demo {margin-top:0}
+  .hint {order:2}
+}
+@media(max-width:560px) {
+  .status {display:none}
+  .hero {padding:22px 17px}
+  .hero p {font-size:12px}
+  .art {right:-90px; top:-9px; height:77%}
+  h1 {font-size:29px; letter-spacing:-1px}
+  h2 {font-size:18px}
+  .calendar {padding:14px 12px}
+  .dates {gap:3px}
+  .dates button {padding:6px 0}
+  .dates b {font-size:17px}
+  .controls {gap:4px}
+  .controls button {min-width:26px}
+  .controls button:first-child {padding:0 6px}
+  th,td {padding:3px 2px}
+  th,td button,thead th,.meta {font-size:11px}
+  .toast {bottom:12px; font-size:13px}
+}
+@media(max-width:405px) {
+  .art {right:-102px; height:68%}
+  th,td button {font-size:10px}
+  h2 {font-size:16px}
+}
